@@ -10175,7 +10175,7 @@ window.VGAME = (function () {
       "cat": "Held Items",
       "icon": "items/EXPSHARE.png",
       "desc": "An item to be held by a Pokémon. The holder gets a share of a battle's Exp. Points without battling.",
-      "find": ""
+      "find": "Quest reward"
     },
     {
       "id": "AMULETCOIN",
@@ -14661,7 +14661,7 @@ window.VGAME = (function () {
     "name": "Pebpup Cavern",
     "kind": "Cave",
     "tag": "",
-    "desc": "Known for its large Pebpup population and mysterious distortion-like properties. Site of the player's first encounter with Gym Leader Clara and first clash with Team Pokémon Void, alongside Seren and Pecan. Find the Exp. Share in the northwest of the Main Den and a Repel on its central ledge.",
+    "desc": "Known for its large Pebpup population and mysterious distortion-like properties. Site of the player's first encounter with Gym Leader Clara and first clash with Team Pokémon Void, alongside Seren and Pecan. Find a Repel on the Main Den’s central ledge.",
     "exits": "West — Limerico Town | (connects to Route 2)",
     "encounter": "Cave · Old Rod",
     "mons": [
@@ -14703,7 +14703,6 @@ window.VGAME = (function () {
       }
     ],
     "items": [
-      "Exp. Share",
       "Repel"
     ],
     "quests": [],
@@ -14805,17 +14804,6 @@ window.VGAME = (function () {
             "hidden": false,
             "left": 55.08474576271186,
             "top": 48.75
-          },
-          {
-            "event": 26,
-            "x": 11,
-            "y": 9,
-            "id": "EXPSHARE",
-            "name": "Exp. Share",
-            "quantity": 1,
-            "hidden": false,
-            "left": 19.491525423728813,
-            "top": 23.75
           }
         ],
         "connections": [
