@@ -13025,9 +13025,7 @@ window.VDEX = (function () {
           "name": "Confuse Ray"
         }
       ],
-      "anomaly": {
-        "discoverer": "Sassyshoelace"
-      },
+      "anomaly": null,
       "evYield": {
         "SPA": 2
       },
