@@ -80,7 +80,7 @@ window.VIEWS = window.VIEWS || {};
     const toggle = (t) => setFilters(f => f.includes(t) ? f.filter(x => x !== t) : [...f, t]);
 
     let list = DEX.filter(d => {
-      if (q && !(d.name.toLowerCase().includes(q) || d.dex.includes(q) || d.category.toLowerCase().includes(q))) return false;
+      if (q && ![d.name, d.dex, d.category].some(value => String(value ?? '').toLowerCase().includes(q))) return false;
       if (filters.length && !filters.every(t => d.types.includes(t))) return false;
       if (evStat !== 'any' && !(d.evYield && d.evYield[evStat] > 0)) return false;
       return true;
