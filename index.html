@@ -135,6 +135,8 @@
 <script src="wiki/data-game.js"></script>
 <script src="wiki/data-devlog.js"></script>
 <script src="wiki/data-systems.js"></script>
+<script src="wiki/search.js"></script>
+<script type="text/babel" src="wiki/view-search.jsx"></script>
 <script type="text/babel" src="wiki/view-systems.jsx"></script>
 <script src="wiki/map-gestures.js"></script>
 <script type="text/babel" src="wiki/ui.jsx"></script>
@@ -183,13 +185,14 @@
     const V = window.VIEWS;
     let content;
     switch (view) {
+      case 'search': content = <V.Search query={query} />; break;
       case 'pokemon': content = <V.Detail param={param} />; break;
-      case 'moves': content = <V.Moves param={param} />; break;
-      case 'abilities': content = <V.Abilities />; break;
+      case 'moves': content = <V.Moves key={param} param={param} />; break;
+      case 'abilities': content = <V.Abilities key={param} param={param} />; break;
       case 'systems': content = <V.Systems param={param} />; break;
       case 'guide': content = <section><PageHead kicker="WALKTHROUGH" title="Guide—Coming Soon" sub="We're updating the guide for the revamped Chapter 1 story. Check back soon." /></section>; break;
-      case 'devlog': content = <V.DevLog />; break;
-      case 'items': content = <V.Items />; break;
+      case 'devlog': content = <V.DevLog key={param} param={param} />; break;
+      case 'items': content = <V.Items key={param} param={param} />; break;
       case 'locations': content = <V.Locations />; break;
       case 'location': content = <V.Location param={param} />; break;
       // case 'trainers': content = <V.Trainers />; break;
@@ -201,7 +204,7 @@
       case 'nuzlocke': content = <V.Nuzlocke />; break;
 
       case 'pokedex':
-      default: content = <V.Pokedex query={query} />;
+      default: content = <V.Pokedex />;
     }
 
     return (

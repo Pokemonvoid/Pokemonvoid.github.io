@@ -4,8 +4,8 @@ window.VIEWS = window.VIEWS || {};
   const { ABILITIES } = window.VGAME;
   const { go, PageHead, Empty } = window.VUI;
 
-  window.VIEWS.Abilities = function Abilities() {
-    const [q, setQ] = React.useState('');
+  window.VIEWS.Abilities = function Abilities({ param }) {
+    const [q, setQ] = React.useState(() => window.VSEARCH.decode(param));
     const monsByAbility = DEX.reduce((map, mon) => {
       [...(mon.abilities || []), mon.hidden].filter(Boolean).forEach(name => {
         map[name] = map[name] || [];

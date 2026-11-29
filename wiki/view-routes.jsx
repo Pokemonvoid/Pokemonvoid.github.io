@@ -295,10 +295,12 @@ window.VIEWS = window.VIEWS || {};
     </div>;
   }
   function AreaJournal({param}) {
-    const [section,setSection]=React.useState('overview');
-    const [questIndex,setQuestIndex]=React.useState(0);
+    const [slug, search = ''] = (param || '').split('?');
+    const options = new URLSearchParams(search);
+    const [section,setSection]=React.useState(['quests','people','items','pokemon'].includes(options.get('section')) ? options.get('section') : 'overview');
+    const [questIndex,setQuestIndex]=React.useState(() => Math.max(0, (locBySlug(slug)?.questGuide || []).findIndex(q => q.title === options.get('quest'))));
     const [mapIndex,setMapIndex]=React.useState(0);
-    const r=locBySlug(param);
+    const r=locBySlug(slug);
     if(!r)return <Empty label={'No location named “'+param+'”.'}/>;
     const areaMaps=r.maps||[], activeMap=areaMaps[mapIndex];
     const quests=r.questGuide||[], people=r.npcs||[];

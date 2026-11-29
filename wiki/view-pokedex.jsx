@@ -5,13 +5,10 @@ window.VIEWS = window.VIEWS || {};
   const { go, TypePill, SpriteSlot, PageHead, Empty } = window.VUI;
   const ALL_TYPES = Object.keys(TYPES);
 
-  function Card({ d, evStat }) {
+  function Card({ d }) {
     const [hov, setHov] = React.useState(false);
     const accent = TYPES[d.types[0]].glow;
     const total = Object.values(d.stats).reduce((a, b) => a + b, 0);
-    const STAT_SHORT = { HP: 'HP', ATK: 'ATK', DEF: 'DEF', SPA: 'SPA', SPD: 'SPD', SPE: 'SPE' };
-    const evBadge = (evStat && evStat !== 'any' && d.evYield && d.evYield[evStat] > 0)
-      ? `${STAT_SHORT[evStat]} +${d.evYield[evStat]}` : null;
     if (d.undiscovered) {
       return (
         <button onClick={() => go('#/pokemon/' + d.dex)} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
@@ -63,7 +60,6 @@ window.VIEWS = window.VIEWS || {};
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 10, borderTop: '1px solid #1a1630' }}>
           <span style={{ fontFamily: "'Silkscreen', monospace", fontSize: 8, color: '#5f5980' }}>BST</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            {evBadge && <span style={{ fontFamily: "'Silkscreen', monospace", fontSize: 8, color: '#7fe06a', background: '#12301c', border: '1px solid #2f8f4a', borderRadius: 4, padding: '2px 6px' }}>{evBadge}</span>}
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 14, color: accent, fontWeight: 700 }}>{total}</span>
           </span>
         </div>
@@ -71,10 +67,10 @@ window.VIEWS = window.VIEWS || {};
     );
   }
 
-  window.VIEWS.Pokedex = function Pokedex({ query }) {
+  window.VIEWS.Pokedex = function Pokedex() {
     const [filters, setFilters] = React.useState([]);
     const [sort, setSort] = React.useState('dex');
-    const [evStat, setEvStat] = React.useState('any');
+    const [query, setQuery] = React.useState('');
     const q = (query || '').trim().toLowerCase();
 
     const toggle = (t) => setFilters(f => f.includes(t) ? f.filter(x => x !== t) : [...f, t]);
@@ -82,7 +78,6 @@ window.VIEWS = window.VIEWS || {};
     let list = DEX.filter(d => {
       if (q && ![d.name, d.dex, d.category].some(value => String(value ?? '').toLowerCase().includes(q))) return false;
       if (filters.length && !filters.every(t => d.types.includes(t))) return false;
-      if (evStat !== 'any' && !(d.evYield && d.evYield[evStat] > 0)) return false;
       return true;
     });
     const bst = d => Object.values(d.stats).reduce((a, b) => a + b, 0);
@@ -124,18 +119,7 @@ window.VIEWS = window.VIEWS || {};
             {filters.length > 0 && <button onClick={() => setFilters([])} style={{ cursor: 'pointer', padding: '4px 10px', borderRadius: 999, fontSize: 11, color: '#ff6f8f', background: 'transparent', border: '1px solid #5e2030', fontFamily: "'Space Grotesk', sans-serif" }}>clear ×</button>}
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-              <span style={{ fontFamily: "'Silkscreen', monospace", fontSize: 9, color: '#5f5980' }}>EV</span>
-              <select value={evStat} onChange={e => setEvStat(e.target.value)} style={{ padding: '6px 10px', borderRadius: 7, background: '#15112a', color: evStat === 'any' ? '#8a83a8' : '#fff', border: `1px solid ${evStat === 'any' ? '#221d3a' : '#3a2f6e'}`, fontFamily: "'Space Grotesk', sans-serif", fontSize: 13, cursor: 'pointer' }}>
-                <option value="any" style={{ background: '#15112a' }}>Any EV yield</option>
-                <option value="HP" style={{ background: '#15112a' }}>HP</option>
-                <option value="ATK" style={{ background: '#15112a' }}>Attack</option>
-                <option value="DEF" style={{ background: '#15112a' }}>Defense</option>
-                <option value="SPA" style={{ background: '#15112a' }}>Sp. Atk</option>
-                <option value="SPD" style={{ background: '#15112a' }}>Sp. Def</option>
-                <option value="SPE" style={{ background: '#15112a' }}>Speed</option>
-              </select>
-            </div>
+            <input type="search" aria-label="Search Pokédex" placeholder="Search Pokédex…" value={query} onChange={e => setQuery(e.target.value)} style={{ width: 200, maxWidth: '100%', padding: '6px 10px', borderRadius: 7, background: '#15112a', color: '#e9e4ff', border: '1px solid #3a2f6e', font: 'inherit', fontSize: 13 }} />
             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
               <span style={{ fontFamily: "'Silkscreen', monospace", fontSize: 9, color: '#5f5980' }}>SORT</span>
               <SortBtn id="dex" label="Dex №" /><SortBtn id="name" label="A–Z" /><SortBtn id="bst" label="Total" />
@@ -147,7 +131,7 @@ window.VIEWS = window.VIEWS || {};
 
         {list.length === 0 ? <Empty label="No Pokémon match your filters." /> : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(216px, 1fr))', gap: 16 }}>
-            {list.map(d => <Card key={d.dex} d={d} evStat={evStat} />)}
+            {list.map(d => <Card key={d.dex} d={d} />)}
           </div>
         )}
       </div>

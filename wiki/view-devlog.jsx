@@ -11,8 +11,8 @@ window.VIEWS = window.VIEWS || {};
     return { tone: 'neutral', label: 'Changed' };
   }
 
-  window.VIEWS.DevLog = function DevLog() {
-    const [selected, setSelected] = React.useState(0);
+  window.VIEWS.DevLog = function DevLog({ param }) {
+    const [selected, setSelected] = React.useState(() => Math.max(0, entries.findIndex(e => e.version === window.VSEARCH.decode(param))));
     const entry = entries[selected];
     if (!entry) return <Empty label="No updates yet." />;
     const sections = (entry.sections || []).filter(section => section.items && section.items.length);

@@ -18,7 +18,7 @@
   itself or want to guarantee a hard cache reset.
 */
 
-const CACHE_VERSION = 'voiddex-chapter1-release-v7';
+const CACHE_VERSION = 'voiddex-chapter1-release-v8';
 const APP_CACHE = CACHE_VERSION + '-app';
 const IMG_CACHE = CACHE_VERSION + '-img';
 
@@ -47,6 +47,8 @@ const PRECACHE_URLS = [
   './wiki/data-dex.js',
   './wiki/data-game.js',
   './wiki/ui.jsx',
+  './wiki/search.js',
+  './wiki/view-search.jsx',
   './wiki/view-pokedex.jsx',
   './wiki/view-detail.jsx',
   './wiki/view-moves.jsx',

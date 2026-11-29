@@ -88,9 +88,9 @@ window.VIEWS = window.VIEWS || {};
 
 
   const POCKETS = ['Poké Balls', 'Medicines', 'Battle Items', 'Held Items', 'Berries', 'Evolution Items', 'Other Items', 'TMs', 'Fossils', 'Treasures', 'Mail', 'Key Items'];
-  window.VIEWS.Items = function Items() {
-    const [q, setQ] = React.useState('');
-    const [pocket, setPocket] = React.useState('Poké Balls');
+  window.VIEWS.Items = function Items({ param }) {
+    const [q, setQ] = React.useState(() => window.VSEARCH.decode(param));
+    const [pocket, setPocket] = React.useState(param ? 'All items' : 'Poké Balls');
     const [pickup, setPickup] = React.useState(false);
     const pockets = ['All items', ...POCKETS.filter(name => ITEMS.some(item => item.cat === name))];
     const search = q.trim().toLowerCase();

@@ -86,8 +86,8 @@ window.VIEWS = window.VIEWS || {};
     );
   }
 
-  window.VIEWS.Moves = function Moves() {
-    const [q, setQ] = React.useState('');
+  window.VIEWS.Moves = function Moves({ param }) {
+    const [q, setQ] = React.useState(() => window.VSEARCH.decode(param));
     const [cls, setCls] = React.useState('All');
     const [typeF, setTypeF] = React.useState('All');
     const types = ['All', ...Array.from(new Set(MOVES.map(m => m.type))).filter(t => TYPES[t])];

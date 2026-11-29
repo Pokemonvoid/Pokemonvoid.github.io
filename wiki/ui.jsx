@@ -248,8 +248,8 @@
               </div>
               <div className="v-navsearch" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '7px 13px', borderRadius: 8, background: '#15112a', border: '1px solid #2a2545', minWidth: 180 }}>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#6a6388" strokeWidth="1.6"><circle cx="6" cy="6" r="4.2" /><path d="M9.5 9.5L13 13" strokeLinecap="round" /></svg>
-                <input value={query} onChange={(e) => { setQuery(e.target.value); if (!route.startsWith('/pokedex')) go('#/pokedex'); }}
-                  placeholder="Search the void…" spellCheck={false}
+                <input value={query} onChange={(e) => { setQuery(e.target.value); if (!route.startsWith('/search')) go('#/search'); }}
+                  type="search" aria-label="Search the whole wiki" placeholder="Search the wiki…" spellCheck={false} onFocus={() => { if (query.trim() && !route.startsWith('/search')) go('#/search'); }}
                   style={{ border: 'none', outline: 'none', background: 'transparent', color: '#e9e4ff', fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, width: '100%' }} />
               </div>
             </div>
